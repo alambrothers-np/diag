@@ -1,19 +1,39 @@
-# ============================================================
-#  ALAM BROTHERS - Laptop Hardware Diagnostic Tool
-#  Run: right-click > Run with PowerShell, ya Run-Diagnostic.bat
-# ============================================================
-# ---------- CONFIG (yahan apni details badlein) ----------
-$Company  = "Alam Brothers"
-$Tagline  = "Mobile & Laptop Repair - Complete Digital Solutions"
-$Address  = "G-6, Ground Floor, Manjusha Building, No 57, Nehru Place, New Delhi 110019"
-$Phone1   = "9716604586"   # Alam
-$Phone2   = "7827355571"   # Imran
-$SiteUrl  = "https://alambrothers.in"   # <-- apna asli website/link yahan daalein
-# ---------------------------------------------------------
+ # ==========================================================
+# ALAM BROTHERS - Laptop Hardware Diagnostic Tool
+# Run: Right-click > Run with PowerShell, or Run-Diagnostic.bat
+# ==========================================================
+# ===== CONFIG (Edit your details here) =====
+$Company = "Alam Brothers"
+$Tagline = "Mobile & Laptop Repair | Complete Digital Solutions"
+$Address = "G-6, Ground Floor, Manjusha Building, No 57, Nehru Place, New Delhi 110019"
+$Phone1  = "9716664586"   # Alam
+$Phone2  = "7827355571"   # Imran
+$SiteUrl = "https://alambrothers-np.github.io/diag/" # Official Diagnostic Portal
+# ==========================================================
 $ErrorActionPreference = 'SilentlyContinue'
+
+Clear-Host
+$Host.UI.RawUI.WindowTitle = "Alam Brothers - Hardware Diagnostic Tool v1.0"
+
 Write-Host ""
-Write-Host "  $Company - Hardware Diagnostic Tool" -ForegroundColor Yellow
-Write-Host "  System ki jaankari jama ho rahi hai, kripya intezaar karein..." -ForegroundColor Gray
+Write-Host "  ============================================================" -ForegroundColor DarkYellow
+Write-Host "     _    _        _    __  __   ____  ____   ___ _____ _   _ " -ForegroundColor Yellow
+Write-Host "    / \  | |      / \  |  \/  | | __ )|  _ \ / _ \_   _| | | |" -ForegroundColor Yellow
+Write-Host "   / _ \ | |     / _ \ | |\/| | |  _ \| |_) | | | || | | |_| |" -ForegroundColor Yellow
+Write-Host "  / ___ \| |___ / ___ \| |  | | | |_) |  _ <| |_| || | |  _  |" -ForegroundColor Yellow
+Write-Host " /_/   \_\_____/_/   \_\_|  |_| |____/|_| \_\\___/ |_| |_| |_|" -ForegroundColor Yellow
+Write-Host "  ============================================================" -ForegroundColor DarkYellow
+Write-Host "      HARDWARE DIAGNOSTIC SUITE v1.0 | NEHRU PLACE, DELHI" -ForegroundColor Cyan
+Write-Host "  ============================================================" -ForegroundColor DarkYellow
+Write-Host ""
+
+Write-Host "  [*] Initializing diagnostic engine..." -ForegroundColor DarkGray
+Start-Sleep -Milliseconds 300
+Write-Host "  [>] Scanning CPU, RAM & Motherboard..." -ForegroundColor White
+Write-Host "  [>] Checking SSD/NVMe Health & Speed..." -ForegroundColor White
+Write-Host "  [>] Reading Battery & Power Metrics..." -ForegroundColor White
+Write-Host "  [>] Verifying Windows License & Drivers..." -ForegroundColor White
+Write-Host ""
 
 $cs   = Get-CimInstance Win32_ComputerSystem
 $bios = Get-CimInstance Win32_BIOS
