@@ -58,13 +58,10 @@ if ($b) {
     $xmlPath = "$env:TEMP\ab_bat.xml"
     powercfg /batteryreport /xml /output $xmlPath | Out-Null
     if (Test-Path $xmlPath) {
-      [xml]$bx = Get-Content $xmlPath
-      $bi = $bx.BatteryReport.Batteries.Battery | Select-Object -First 1
-      if ($bi) {
-        if (-not $des -or $des -le 0) { $des = [int]$bi.DesignCapacity }
-        if (-not $full -or $full -le 0) { $full = [int]$bi.FullChargeCapacity }
-        if (-not $cyc -or $cyc -le 0) { $cyc = [int]$bi.CycleCount }
-      }
+$raw = Get-Content $xmlPath -Raw
+      if ($raw -match '<DesignCapacity>(\d+)</DesignCapacity>') { $des = [int]$matches[1] }
+      if ($raw -match '<FullChargeCapacity>(\d+)</FullChargeCapacity>') { $full = [int]$matches[1] }
+      if ($raw -match '<CycleCount>(\d+)</CycleCount>') { $cyc = [int]$matches[1] }
       Remove-Item $xmlPath -Force -ErrorAction SilentlyContinue
     }
   }
