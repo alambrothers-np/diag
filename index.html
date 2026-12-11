@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alam Brothers — Hardware Diagnostic Tool</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0d0d12; color: #e5e7eb; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    .card { background: #16161f; border: 1px solid #2a2a3a; border-radius: 14px; max-width: 520px; width: 100%; padding: 28px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+    .brand { font-size: 22px; font-weight: 800; color: #f59e0b; letter-spacing: 0.5px; }
+    .badge { display: inline-block; background: #ea580c; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin: 8px 0 14px; }
+    p { color: #9ca3af; font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
+    .step { font-size: 15px; margin: 14px 0 8px; color: #f3f4f6; }
+    .step b { color: #f59e0b; }
+    .cmd-box { background: #0a0a0f; border: 1px solid #2e2e40; border-radius: 8px; padding: 12px 14px; font-family: Consolas, monospace; font-size: 13px; color: #fbbf24; display: flex; justify-content: space-between; align-items: center; gap: 10px; word-break: break-all; }
+    button { background: #f59e0b; color: #111; border: none; border-radius: 6px; padding: 6px 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    button:hover { background: #fbbf24; }
+    .note { font-size: 12px; color: #6b7280; margin-top: 18px; border-top: 1px solid #262635; padding-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">ALAM BROTHERS</div>
+    <div style="font-size:18px; font-weight:700; margin-top:4px;">HARDWARE DIAGNOSTIC TOOL</div>
+    <div class="badge">v1.0</div>
+    <p>Interactive laptop diagnostics with complete HTML report — Nehru Place, New Delhi.</p>
+
+    <div class="step"><b>1.</b> Open <b>PowerShell</b> (Run as Administrator recommended).</div>
+    <div class="step"><b>2.</b> Paste this line and press <b>Enter</b>:</div>
+
+    <div class="cmd-box">
+      <span id="cmd">irm https://asadinfotech5-beep.github.io/diag/run.ps1 | iex</span>
+      <button onclick="copyCmd()">Copy</button>
+    </div>
+
+    <div class="step"><b>3.</b> Wait a few seconds. The HTML report opens automatically and saves to Desktop.</div>
+    <div class="note">If blocked, run: <code>Set-ExecutionPolicy -Scope CurrentUser Bypass</code> first.</div>
+  </div>
+  <script>
+    function copyCmd() {
+      navigator.clipboard.writeText(document.getElementById('cmd').innerText);
+      const btn = document.querySelector('button');
+      btn.innerText = 'Copied!';
+      setTimeout(() => btn.innerText = 'Copy', 1500);
+    }
+  </script>
+</body>
+</html>
