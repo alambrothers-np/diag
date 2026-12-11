@@ -54,6 +54,20 @@ if ($b) {
   $des  = (Get-CimInstance -Namespace root/wmi -ClassName BatteryStaticData).DesignedCapacity | Select-Object -First 1
   $cyc  = (Get-CimInstance -Namespace root/wmi -ClassName BatteryCycleCount).CycleCount | Select-Object -First 1
   $st   = Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus | Select-Object -First 1
+  if (-not $des -or $des -le 0 -or -not $full -or $full -le 0) {
+    $xmlPath = "$env:TEMP\ab_bat.xml"
+    powercfg /batteryreport /xml /output $xmlPath | Out-Null
+    if (Test-Path $xmlPath) {
+      [xml]$bx = Get-Content $xmlPath
+      $bi = $bx.BatteryReport.Batteries.Battery | Select-Object -First 1
+      if ($bi) {
+        if (-not $des -or $des -le 0) { $des = [int]$bi.DesignCapacity }
+        if (-not $full -or $full -le 0) { $full = [int]$bi.FullChargeCapacity }
+        if (-not $cyc -or $cyc -le 0) { $cyc = [int]$bi.CycleCount }
+      }
+      Remove-Item $xmlPath -Force -ErrorAction SilentlyContinue
+    }
+  }
   $bat  = [ordered]@{ present=$true; charge=$b.EstimatedChargeRemaining; design=$des; full=$full; cycles=$cyc; voltage=$st.Voltage; chargeRate=$st.ChargeRate; dischargeRate=$st.DischargeRate; ac=[bool]$st.PowerOnline }
 } else { $bat = [ordered]@{ present=$false } }
 
@@ -85,7 +99,7 @@ $html = @'
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t)}
 .w{max-width:1100px;margin:auto;padding:16px}
 header{background:var(--d);color:#fff;border-radius:16px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-header img{height:86px;background:#fff;border-radius:12px;padding:6px}header h1{margin:0;font-size:24px;color:#e9c46a}header p{margin:2px 0;color:#bbb;font-size:13px}
+header img{height:86px;background:#fff;border-radius:12px;padding:6px}header h1{margin:0;font-size:24px;color:#00d4ff}header p{margin:2px 0;color:#bbb;font-size:13px}
 .sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}
 .c{background:#fff;border-radius:14px;padding:16px;border-left:4px solid var(--g);margin-bottom:12px}.c h3{margin:0 0 8px;font-size:15px;color:var(--g)}
 .r{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed #e5e0d5;font-size:14px}.r span{color:var(--m)}.r b{text-align:right;font-weight:600}
