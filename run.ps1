@@ -15,16 +15,15 @@ $ErrorActionPreference = 'SilentlyContinue'
 Clear-Host
 $Host.UI.RawUI.WindowTitle = "Alam Brothers - Hardware Diagnostic Tool v1.0"
 
-Write-Host ""
-Write-Host "  ============================================================" -ForegroundColor DarkYellow
-Write-Host "     _    _        _    __  __   ____  ____   ___ _____ _   _ " -ForegroundColor Yellow
-Write-Host "    / \  | |      / \  |  \/  | | __ )|  _ \ / _ \_   _| | | |" -ForegroundColor Yellow
-Write-Host "   / _ \ | |     / _ \ | |\/| | |  _ \| |_) | | | || | | |_| |" -ForegroundColor Yellow
-Write-Host "  / ___ \| |___ / ___ \| |  | | | |_) |  _ <| |_| || | |  _  |" -ForegroundColor Yellow
-Write-Host " /_/   \_\_____/_/   \_\_|  |_| |____/|_| \_\\___/ |_| |_| |_|" -ForegroundColor Yellow
-Write-Host "  ============================================================" -ForegroundColor DarkYellow
-Write-Host "      HARDWARE DIAGNOSTIC SUITE v1.0 | NEHRU PLACE, DELHI" -ForegroundColor Cyan
-Write-Host "  ============================================================" -ForegroundColor DarkYellow
+ Write-Host ""
+Write-Host "  ============================================================================" -ForegroundColor DarkYellow
+Write-Host "    _    _       _    __  __    ___  ___   ___  _____ _  _  ___  ___  ___ " -ForegroundColor Yellow
+Write-Host "   /_\  | |     /_\  |  \/  |  | _ )| _ \ / _ \|_   _| || || __|| _ \/ __|" -ForegroundColor Yellow
+Write-Host "  / _ \ | |__  / _ \ | |\/| |  | _ \|   /| (_) | | | | __ || _| |   /\__ \" -ForegroundColor Yellow
+Write-Host " /_/ \_\|____|/_/ \_\|_|  |_|  |___/|_|_\ \___/  |_| |_||_||___||_|_\|___/" -ForegroundColor Yellow
+Write-Host "  ============================================================================" -ForegroundColor DarkYellow
+Write-Host "             HARDWARE DIAGNOSTIC SUITE v1.0 | NEHRU PLACE, DELHI" -ForegroundColor Cyan
+Write-Host "  ============================================================================" -ForegroundColor DarkYellow
 Write-Host ""
 
 Write-Host "  [*] Initializing diagnostic engine..." -ForegroundColor DarkGray
@@ -160,17 +159,17 @@ const fs=$('#fs');window.fc=c=>{fs.style.background=c;fs.style.display='block';f
 // ---- audio ----
 let ac;const tone=(f,p,d=1.2,sw)=>{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),pn=ac.createStereoPanner();o.frequency.value=f;if(sw)o.frequency.linearRampToValueAtTime(sw,ac.currentTime+d);pn.pan.value=p;g.gain.value=.25;o.connect(g);g.connect(pn);pn.connect(ac.destination);o.start();o.stop(ac.currentTime+d)};
 window.tone=tone;
-$('#t-au').innerHTML=card('Speaker Test',`<p>440 Hz ki tone suni jani chahiye. Awaaz saaf aur bina fatti hui honi chahiye.</p><button class=btn onclick="tone(440,-1)">Left Speaker</button><button class=btn onclick="tone(440,1)">Right Speaker</button><button class=btn onclick="tone(440,0)">Both Speakers</button><button class=btn onclick="tone(200,0,3,2000)">Frequency Sweep</button>`)+card('Detected audio devices',arr(D.audio).join('<br>')||'None');
+$('#t-au').innerHTML=card('Speaker Test',`<p>you should hear a clear 440 hz tone without any distortion.</p><button class=btn onclick="tone(440,-1)">Left Speaker</button><button class=btn onclick="tone(440,1)">Right Speaker</button><button class=btn onclick="tone(440,0)">Both Speakers</button><button class=btn onclick="tone(200,0,3,2000)">Frequency Sweep</button>`)+card('Detected audio devices',arr(D.audio).join('<br>')||'None');
 // ---- microphone ----
 let ms;
 window.micStart=async()=>{try{ms=await navigator.mediaDevices.getUserMedia({audio:true});const c=new AudioContext(),a=c.createAnalyser();c.createMediaStreamSource(ms).connect(a);const b=new Uint8Array(a.fftSize);(function f(){a.getByteTimeDomainData(b);let m=0;b.forEach(v=>m=Math.max(m,Math.abs(v-128)));const p=Math.min(100,Math.round(m/128*200));$('#ml').style.width=p+'%';$('#mp').textContent=p+'%';requestAnimationFrame(f)})()}catch(e){$('#mp').textContent='Error: '+e.message}};
 window.micRec=async()=>{if(!ms)await micStart();if(!ms)return;const ch=[],r=new MediaRecorder(ms);r.ondataavailable=e=>ch.push(e.data);r.onstop=()=>{$('#mi').textContent='Playing back...';new Audio(URL.createObjectURL(new Blob(ch))).play()};r.start();$('#mi').textContent='Recording 5 sec - boliye...';setTimeout(()=>r.stop(),5000)};
-$('#t-mic').innerHTML=card('Microphone Test',`<p>Start dabayein aur bolein - level meter hilna chahiye.</p><button class=btn onclick="micStart()">Start Test</button><button class=btn onclick="micRec()">Record &amp; Play Back (5s)</button><div class=bar style="height:16px"><i id=ml style="width:0"></i></div><b id=mp>0%</b> <small id=mi></small>`);
+$('#t-mic').innerHTML=card('Microphone Test',`<p>click start and speak - the level meter should move.</p><button class=btn onclick="micStart()">Start Test</button><button class=btn onclick="micRec()">Record &amp; Play Back (5s)</button><div class=bar style="height:16px"><i id=ml style="width:0"></i></div><b id=mp>0%</b> <small id=mi></small>`);
 // ---- webcam ----
 let cs;
 window.camStart=async()=>{try{cs=await navigator.mediaDevices.getUserMedia({video:true});$('#cv2').srcObject=cs;$('#cv2').play()}catch(e){$('#ci').textContent='Error: '+e.message}};
 window.camShot=()=>{const v=$('#cv2');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);$('#shot').src=c.toDataURL()};
-$('#t-cam').innerHTML=card('Webcam Test',`<p>Browser permission "Allow" karein.</p><button class=btn onclick="camStart()">Start Camera</button><button class=btn onclick="camShot()">Take Photo</button><button class=btn onclick="cs&&cs.getTracks().forEach(t=>t.stop())">Stop</button> <small id=ci></small><br><video id=cv2 muted playsinline></video> <img class=shot id=shot alt="">`);
+$('#t-cam').innerHTML=card('Webcam Test',`<p>click "Allow" when prompted for browser permission.</p><button class=btn onclick="camStart()">Start Camera</button><button class=btn onclick="camShot()">Take Photo</button><button class=btn onclick="cs&&cs.getTracks().forEach(t=>t.stop())">Stop</button> <small id=ci></small><br><video id=cv2 muted playsinline></video> <img class=shot id=shot alt="">`);
 // ---- footer ----
 $('#ft').innerHTML=`<div><b style="color:#e9c46a">${BR.name}</b><br>${BR.tag}<br>${BR.addr}</div><div>Alam: <a href="tel:${BR.p1}">${BR.p1}</a> (<a href="https://wa.me/91${BR.p1}">WhatsApp</a>)<br>Imran: <a href="tel:${BR.p2}">${BR.p2}</a> (<a href="https://wa.me/91${BR.p2}">WhatsApp</a>)${BR.site?`<br><a href="${BR.site}">${BR.site.replace(/^https?:\/\//,'')}</a>`:''}</div><div>Hardware Diagnostic Tool<br>Powered by ${BR.name}<br>Generated ${D.gen}</div>`;
 show('ov');
@@ -182,5 +181,10 @@ $dir = Join-Path ([Environment]::GetFolderPath('Desktop')) 'AlamBrothers_Reports
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $file = Join-Path $dir ("Diagnostic_Report_" + (Get-Date -Format 'yyyyMMdd_HHmmss') + ".html")
 [IO.File]::WriteAllText($file, $html, (New-Object System.Text.UTF8Encoding $false))
-Write-Host "  Report ban gayi: $file" -ForegroundColor Green
+Write-Host "  ------------------------------------------------------------" -ForegroundColor DarkGreen
+Write-Host "  [OK] DIAGNOSTIC COMPLETE! REPORT READY." -ForegroundColor Green
+Write-Host "  [->] Saved at: $file" -ForegroundColor Gray
+Write-Host "  ------------------------------------------------------------" -ForegroundColor DarkGreen
+Write-Host "  Opening report in browser..." -ForegroundColor Cyan
+Write-Host ""
 Start-Process $file
